@@ -29,8 +29,8 @@
 
 ### 🔧 变更
 
-- **安全：升级 Vitest 生态至 4.1.12** — `vitest`、`@vitest/coverage-v8` 与 `@vitest/ui` 统一升级，清除 Vitest 依赖链中的高危/严重漏洞；同步调整测试 mock 以兼容 Vitest 5 的类型与构造函数语义
-- **CI 覆盖率门禁生效** — `vitest.config.ts` 已配置 lines 60 / functions 68 / branches 73 的阈值，但 CI 一直用 `test:run`（不带 `--coverage`），阈值从未被检查；现改为 `test:coverage`
+- **安全：升级 Vitest 生态至 4.1.12** — `vitest`、`@vitest/coverage-v8` 与 `@vitest/ui` 统一升级，React Router 最低提升到已修复的 7.18.4，清除相关高危/严重漏洞；同步调整测试 mock 以兼容 Vitest 4 的类型与构造函数语义
+- **CI 覆盖率门禁生效** — `vitest.config.ts` 已配置 lines 60 / functions 68 / branches 60 的阈值，但 CI 一直用 `test:run`（不带 `--coverage`），阈值从未被检查；现改为 `test:coverage`
 - **emotion/action 归一化对齐** — HTTP 路径 `parseChatResponse` 原本直接 `as EmotionType` 强转且不校验 action，非法值会一路带进 store 再在 engine 里 warn；SSE 路径只归一化 emotion。现两条传输路径统一走 `normalizeAvatarEmotion` / `normalizeAvatarAction`（`avatarContract` 新增后者），后端返回白名单外的值时在入口降级为 neutral/idle
 
 ### 📚 文档
