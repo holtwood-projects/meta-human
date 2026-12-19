@@ -424,7 +424,7 @@ describe('ModelAvatar', () => {
     const mixerA = mixerState.instances[0];
     // 首次 render 已创建 idle action
     const actionA = mixerA.clipAction.mock.results[0]?.value as {
-      getClip: ReturnType<typeof vi.fn>;
+      getClip: () => unknown;
     };
     expect(actionA).toBeTruthy();
 

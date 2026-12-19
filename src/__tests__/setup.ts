@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { vi } from 'vitest';
 import React from 'react';
 
@@ -61,7 +61,9 @@ vi.mock('three', () => ({
     rotation: { y: 0 },
     add: vi.fn(),
   })),
-  Group: vi.fn(() => ({ add: vi.fn(), children: [] })),
+  Group: vi.fn(function () {
+    return { add: vi.fn(), children: [] };
+  }),
   Vector3: vi.fn(() => ({ x: 0, y: 0, z: 0 })),
   Color: vi.fn(() => ({ r: 1, g: 1, b: 1 })),
 }));
