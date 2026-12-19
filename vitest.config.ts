@@ -23,11 +23,12 @@ export default defineConfig({
         '**/*.config.js',
       ],
       include: ['src/**/*.{ts,tsx}'],
-      // 阈值设在实际水平略下方，防止覆盖率无声回退（当前实际约 67/78/74/67）。
+      // 阈值设在实际水平略下方，防止覆盖率无声回退。Vitest 4 的 V8 AST remap
+      // 会把三表达式/JSX 分支计得更细，同一测试集下分支覆盖率口径较 Vitest 3 更低。
       thresholds: {
         lines: 60,
         functions: 68,
-        branches: 73,
+        branches: 60,
         statements: 60,
       },
     },
