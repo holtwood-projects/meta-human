@@ -4,214 +4,127 @@
 
 # MetaHuman Engine
 
-A browser-native 3D digital human interaction engine with speech recognition, speech synthesis, and streaming conversation — zero configuration, ready to use out of the box.
+A browser-based 3D digital-human demo. It combines speech input, speech playback, streaming chat, facial expression, and body motion in one page. The built-in avatar and local mock replies let you try it without an API key.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/holtwood-projects/meta-human/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/holtwood-projects/meta-human/actions)
-[![Demo](https://img.shields.io/badge/Demo-Live%20Demo-green?style=flat-square&logo=githubpages)](https://holtwood-projects.github.io/meta-human/)
-[![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)](package.json)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[Live demo](https://holtwood-projects.github.io/meta-human/#/app)
 
-<p align="center">
-  <a href="https://holtwood-projects.github.io/meta-human/#/app">
-    <img src="docs/screenshots/viewer-chat.png" width="760" alt="MetaHuman Engine digital human chat interface" />
-  </a>
-</p>
+![MetaHuman chat interface](docs/screenshots/viewer-chat.png)
 
-<p align="center">
-  <a href="https://holtwood-projects.github.io/meta-human/#/app">Try the live Demo</a>
-</p>
+## What it does
 
----
+- Runs a procedural 3D avatar in the browser, with support for importing GLB/GLTF models.
+- Replies token by token over SSE, with a typewriter-style display.
+- Moves the mouth while speech is playing and links simple expressions or motions to the conversation.
+- Uses the Web Speech API for microphone input and speech output; rate, pitch, and volume are adjustable.
+- Includes several preset personas.
+- Falls back to local mock replies when the backend is unavailable.
 
-MetaHuman Engine is a lightweight 3D digital human interaction engine that runs in the browser. It ships with a procedural 3D avatar and a local intelligent Mock, so you can experience the full voice and conversation interaction right after cloning the repository; it also supports connecting a backend LLM and importing custom GLB models.
+## Run it
 
-## Core Features
-
-- **Out of the box**: Ships with a procedural 3D avatar and local reply logic; you can run it quickly without downloading external models or configuring API keys.
-- **Streaming conversation**: Supports SSE character-by-character streaming with a typewriter effect for low-latency responses.
-- **Lip sync**: Mouth opening and closing is driven in real time by TTS playback, and closes smoothly when playback ends.
-- **Emotion and motion linkage**: Automatically parses conversation sentiment and intent, linking facial expressions (happy/surprised/thinking) with body motions (waving/nodding/dancing).
-- **Full-duplex voice interaction**: Integrates the Web Speech API, supporting microphone voice input (ASR) and speech playback (TTS), with freely adjustable rate, pitch, and volume.
-- **Preset personas and model import**: Includes 4 built-in character personas, supports drag-and-drop loading of custom GLB/GLTF models, with fallback protection on load failure.
-- **Offline resilience**: Automatically falls back to the local intelligent Mock mode when the backend is disconnected, keeping the core interaction experience uninterrupted.
-
-## Quick Start
+Requires Node.js 22 or newer.
 
 ```bash
-# 1. 克隆代码
 git clone https://github.com/holtwood-projects/meta-human.git
 cd meta-human
-
-# 2. 安装依赖并启动
 npm install
 npm run dev
 ```
 
-Once started, open in your browser:
+Open `http://localhost:5173/#/app`. Drag to rotate the view, scroll to zoom, and press `R` to reset the camera.
 
-- Landing page: `http://localhost:5173`
-- Digital human interaction viewport: `http://localhost:5173/#/app`
+## Connect a real backend
 
-> **Operation tips**:
->
-> - Viewport control: drag with the left mouse button to rotate, scroll to zoom, press `R` to reset quickly.
-> - Settings panel: in the settings at the top right you can adjust voice parameters, switch characters, trigger motions, or import GLB models.
-
-## Connecting a Backend (Optional)
-
-The frontend uses local mock replies by default. To connect real LLM conversations, you can start the FastAPI reference service in the `examples/backend-python/` directory:
+The frontend uses mock replies by default. A small FastAPI reference backend is included in `examples/backend-python/`:
 
 ```bash
 cd examples/backend-python
-
-# 1. 创建并激活虚拟环境
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-
-# 2. 安装依赖并启动
 pip install -r requirements.txt
-cp .env.example .env       # 填入 OPENAI_API_KEY（留空则进入 Mock 模式）
+cp .env.example .env       # add OPENAI_API_KEY, or leave it empty for mock mode
 uvicorn app.main:app --reload --port 8000
 ```
 
-### Frontend Connection
+Then open the `config` tab in the settings panel and enter `http://localhost:8000`, or set `VITE_API_BASE_URL=http://localhost:8000` in the frontend `.env` file.
 
-- **UI configuration**: In "Settings → API Configuration" at the top right of the page, enter the backend address (e.g. `http://localhost:8000`); it takes effect immediately and is saved in LocalStorage.
-- **Environment variable**: Alternatively, set `VITE_API_BASE_URL=http://localhost:8000` in the `.env` file at the root of the frontend project.
-
-## Tech Stack
-
-| Module            | Technology                          |
-| ----------------- | ----------------------------------- |
-| Frontend framework | React 19 + TypeScript 5 + Vite 6   |
-| 3D engine         | Three.js + React Three Fiber + Drei |
-| State management  | Zustand 5                           |
-| Styling           | Tailwind CSS 4                      |
-| Backend reference | Python FastAPI (SSE streaming)      |
-| Unit testing      | Vitest + Testing Library            |
-
-## Common Commands
+## Development
 
 ```bash
-npm run dev          # 启动开发服务器
-npm run typecheck    # TypeScript 类型检查
-npm run lint         # ESLint 代码检查
-npm run test:run     # Vitest 单元测试
-npm run build        # 生产构建
-npm run format       # Prettier 代码格式化
+npm run dev          # development server
+npm run typecheck    # TypeScript checks
+npm run lint         # ESLint
+npm run test:run     # unit tests
+npm run build        # production build
 ```
 
-For the project's architecture layering and contribution guidelines, see [AGENTS.md](AGENTS.md).
+The main stack is React 19, TypeScript, Vite, Three.js / React Three Fiber, Zustand, and Tailwind CSS. Architecture notes are in [AGENTS.md](AGENTS.md).
 
 ## License
 
-This project is open sourced under the [MIT](LICENSE) license.
+[MIT](LICENSE)
 
 ---
+
 <a id="chinese"></a>
 [English](#top) | **中文**
 
 # MetaHuman Engine
 
-浏览器原生 3D 数字人交互引擎，支持语音识别、语音合成与流式对话，零配置开箱即用。
+一个在浏览器里运行的 3D 数字人示例，把语音输入、语音播放、流式对话、表情和动作放在同一个页面里。项目自带程序化头像和本地模拟回复，不配置 API Key 也能直接体验。
 
-[![CI](https://img.shields.io/github/actions/workflow/status/holtwood-projects/meta-human/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/holtwood-projects/meta-human/actions)
-[![Demo](https://img.shields.io/badge/Demo-在线体验-green?style=flat-square&logo=githubpages)](https://holtwood-projects.github.io/meta-human/)
-[![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)](package.json)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[在线体验](https://holtwood-projects.github.io/meta-human/#/app)
 
-<p align="center">
-  <a href="https://holtwood-projects.github.io/meta-human/#/app">
-    <img src="docs/screenshots/viewer-chat.png" width="760" alt="MetaHuman Engine 数字人对话界面" />
-  </a>
-</p>
+![MetaHuman 对话界面](docs/screenshots/viewer-chat.png)
 
-<p align="center">
-  <a href="https://holtwood-projects.github.io/meta-human/#/app">在线体验 Demo</a>
-</p>
+## 能做什么
 
----
+- 在浏览器中渲染程序化 3D 头像，也可以导入自己的 GLB/GLTF 模型。
+- 通过 SSE 逐字返回回复，界面有打字机效果。
+- 播放语音时同步驱动嘴部动作，并根据对话联动简单表情和肢体动作。
+- 使用 Web Speech API 做麦克风输入和语音播报，语速、音调、音量都可以调。
+- 内置几种人物设定。
+- 后端不可用时自动退回本地模拟回复，基本交互不会中断。
 
-MetaHuman Engine 是运行在浏览器端的轻量级 3D 数字人交互引擎。内置程序化 3D 形象与本地智能 Mock，克隆仓库即可直接体验完整的语音与对话交互；同时支持接入后端大模型与导入自定义 GLB 模型。
+## 运行
 
-## 核心特性
-
-- **开箱即用**：内置程序化 3D 形象与本地回复逻辑，无需下载外部模型或配置 API Key 即可快速运行。
-- **流式对话**：支持 SSE 逐字流式传输与打字机效果，低延迟响应。
-- **口型同步**：由 TTS 语音播报实时驱动嘴部张合，播报结束平滑闭合。
-- **情感与动作联动**：自动解析对话情绪与意图，联动面部表情（开心/惊讶/思考）与肢体动作（挥手/点头/跳舞）。
-- **语音全双工交互**：集成 Web Speech API，支持麦克风语音输入（ASR）与语音播报（TTS），可自由调节语速、音调与音量。
-- **预设人设与模型导入**：内置 4 套角色人设，支持拖拽加载自定义 GLB/GLTF 模型并具备加载失败降级保护。
-- **离线容灾支持**：未连接后端时自动降级到本地智能 Mock 模式，核心交互体验不中断。
-
-## 快速开始
+需要 Node.js 22 或更高版本。
 
 ```bash
-# 1. 克隆代码
 git clone https://github.com/holtwood-projects/meta-human.git
 cd meta-human
-
-# 2. 安装依赖并启动
 npm install
 npm run dev
 ```
 
-启动后在浏览器中访问：
+打开 `http://localhost:5173/#/app`。鼠标拖拽旋转视角，滚轮缩放，按 `R` 重置相机。
 
-- 落地页：`http://localhost:5173`
-- 数字人交互视口：`http://localhost:5173/#/app`
+## 接入真实后端
 
-> **操作提示**：
->
-> - 视角控制：鼠标左键拖拽旋转，滚轮缩放，按 `R` 键快速复位。
-> - 设置面板：右上角设置中可调节语音参数、切换角色、触发动作或导入 GLB 模型。
-
-## 接入后端（可选）
-
-前端默认使用本地模拟回复。如需接入真实大模型对话，可启动 `examples/backend-python/` 目录下的 FastAPI 参考服务：
+前端默认使用本地模拟回复。仓库在 `examples/backend-python/` 里提供了一个 FastAPI 参考后端：
 
 ```bash
 cd examples/backend-python
-
-# 1. 创建并激活虚拟环境
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-
-# 2. 安装依赖并启动
 pip install -r requirements.txt
-cp .env.example .env       # 填入 OPENAI_API_KEY（留空则进入 Mock 模式）
+cp .env.example .env       # 填入 OPENAI_API_KEY；留空则继续用 Mock
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 前端连接方式
+然后打开右上角设置面板的 `config` 标签，填入 `http://localhost:8000`；也可以在前端 `.env` 中设置 `VITE_API_BASE_URL=http://localhost:8000`。
 
-- **界面配置**：在页面右上角「设置 → API 配置」中输入后端地址（如 `http://localhost:8000`），即时生效并保存在 LocalStorage。
-- **环境变量**：或在前端项目根目录 `.env` 中设置 `VITE_API_BASE_URL=http://localhost:8000`。
-
-## 技术栈
-
-| 模块     | 技术选型                            |
-| -------- | ----------------------------------- |
-| 前端框架 | React 19 + TypeScript 5 + Vite 6    |
-| 3D 引擎  | Three.js + React Three Fiber + Drei |
-| 状态管理 | Zustand 5                           |
-| 样式方案 | Tailwind CSS 4                      |
-| 后端参考 | Python FastAPI (SSE 流式传输)       |
-| 单元测试 | Vitest + Testing Library            |
-
-## 常用命令
+## 开发
 
 ```bash
-npm run dev          # 启动开发服务器
+npm run dev          # 开发服务器
 npm run typecheck    # TypeScript 类型检查
-npm run lint         # ESLint 代码检查
-npm run test:run     # Vitest 单元测试
+npm run lint         # ESLint
+npm run test:run     # 单元测试
 npm run build        # 生产构建
-npm run format       # Prettier 代码格式化
 ```
 
-项目架构分层与贡献规范请参阅 [AGENTS.md](AGENTS.md)。
+主要技术栈是 React 19、TypeScript、Vite、Three.js / React Three Fiber、Zustand 和 Tailwind CSS。架构说明见 [AGENTS.md](AGENTS.md)。
 
 ## 许可证
 
-本项目基于 [MIT](LICENSE) 许可证开源。
+[MIT](LICENSE)
